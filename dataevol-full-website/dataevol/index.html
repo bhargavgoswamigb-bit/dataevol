@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17152b">
+  <title>DataEvol — Creative Template Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">D</span> dataevol</a>
+  <div class="top-actions">
+    <button class="ghost" id="myDesignsBtn">My designs</button>
+    <button class="primary" id="startDesignBtn">Start designing</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">YOUR CREATIVE SPACE</span>
+      <h1>Make something<br><em>worth sharing.</em></h1>
+      <p>Explore original templates, personalize every element, and share your design.</p>
+      <div class="hero-search"><span>⌕</span><input id="searchInput" placeholder="Search templates or categories..." aria-label="Search templates"></div>
+      <div class="hero-meta"><span>50 categories</span><i></i><span>1,250 editable starting designs</span><i></i><span>Made to personalize</span></div>
+    </div>
+    <div class="hero-art" aria-label="Sample creative designs">
+      <div class="sample sample-one"><small>YOU'RE INVITED</small><b>A day to<br>remember</b><span>CELEBRATE WITH US</span></div>
+      <div class="sample sample-two"><small>A MOMENT OF REMEMBRANCE</small><b>Forever<br>in our hearts</b><span>WITH LOVE & RESPECT</span></div>
+      <div class="sample sample-three"><small>THE BIG DAY</small><b>Let's<br>celebrate!</b><span>GOOD TIMES AHEAD</span></div>
+    </div>
+  </section>
+  <section class="library-section">
+    <div class="section-head">
+      <div><span class="eyebrow">THE LIBRARY</span><h2>Find your starting point</h2></div>
+      <span id="resultCount" class="result-count">1,250 templates</span>
+    </div>
+    <div id="categoryChips" class="category-chips"></div>
+    <div class="toolbar">
+      <div><strong id="activeCategoryTitle">All templates</strong><span id="activeCategorySub">Choose a design to make it yours.</span></div>
+      <select id="sortSelect" aria-label="Sort templates"><option value="featured">Featured</option><option value="name">Name A–Z</option></select>
+    </div>
+    <div id="templateGrid" class="template-grid"></div>
+    <div id="emptyState" class="empty-state" hidden>No templates found. Try another search.</div>
+  </section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">D</span> dataevol</a><span>Original editable design starters. Create thoughtfully.</span></footer>
+
+<div class="modal" id="editorModal" aria-hidden="true">
+  <div class="editor-shell">
+    <div class="editor-top">
+      <div><b id="editorTemplateName">Template editor</b><small>Changes update the design immediately</small></div>
+      <div class="editor-top-actions">
+        <button class="ghost" id="saveDesignBtn">Save</button>
+        <button class="ghost" id="downloadBtn">Download PNG</button>
+        <button class="primary" id="shareBtn">Share</button>
+        <button class="close-btn" id="closeEditor" aria-label="Close editor">×</button>
+      </div>
+    </div>
+    <div class="editor-body">
+      <aside class="editor-sidebar">
+        <div class="tab-row"><button class="tab active" data-tab="content">Content</button><button class="tab" data-tab="style">Style</button><button class="tab" data-tab="elements">Elements</button></div>
+        <div class="panel active" id="panel-content">
+          <label>Heading<input id="fieldHeading" value="You're Invited"></label>
+          <label>Main text<input id="fieldMain" value="A day to remember"></label>
+          <label>Details<textarea id="fieldDetails" rows="3">Join us for a special celebration</textarea></label>
+          <label>Date<input id="fieldDate" value="Saturday • 6 PM"></label>
+          <label>Venue<input id="fieldVenue" value="The Garden Hall"></label>
+          <label>Upload a photo<input id="photoUpload" type="file" accept="image/*"></label>
+          <p class="hint">Tip: click text on the canvas to edit it directly. Drag items to reposition.</p>
+        </div>
+        <div class="panel" id="panel-style">
+          <label>Theme colour<input id="fieldColor" type="color" value="#9b6b56"></label>
+          <label>Background colour<input id="fieldBg" type="color" value="#f5eadb"></label>
+          <label>Font<select id="fieldFont"><option>Georgia</option><option>Arial</option><option>Verdana</option><option>Trebuchet MS</option><option>Times New Roman</option><option>Courier New</option></select></label>
+          <label>Text size <output id="sizeOutput">32px</output><input id="fieldSize" type="range" min="18" max="58" value="32"></label>
+          <label>Background pattern<select id="fieldPattern"><option value="ornament">Ornamental</option><option value="dots">Dots</option><option value="stripes">Stripes</option><option value="plain">Plain</option></select></label>
+          <button class="secondary full" id="resetPositionBtn">Reset element positions</button>
+        </div>
+        <div class="panel" id="panel-elements">
+          <button class="secondary full" id="addTextBtn">＋ Add text</button>
+          <button class="secondary full" id="addSubtitleBtn">＋ Add subtitle</button>
+          <button class="secondary full" id="addShapeBtn">＋ Add decorative shape</button>
+          <button class="danger full" id="deleteSelectedBtn">Delete selected element</button>
+          <p class="hint">Select an element on the canvas, then drag it. Text can be edited by clicking it.</p>
+        </div>
+      </aside>
+      <section class="workspace">
+        <div class="workspace-bar"><span>PAGE 1</span><span>Preview canvas · 4:5</span><span id="selectionStatus">No element selected</span></div>
+        <div class="canvas-wrap">
+          <div id="designCanvas" class="design-canvas pattern-ornament" tabindex="0">
+            <div class="canvas-frame"></div>
+            <div class="canvas-kicker canvas-item" data-kind="kicker" contenteditable="true">A SPECIAL INVITATION</div>
+            <div class="canvas-heading canvas-item" data-kind="heading" contenteditable="true">You're Invited</div>
+            <div class="canvas-photo canvas-item" data-kind="photo"><span>ADD<br>PHOTO</span><img id="canvasPhoto" alt="" hidden></div>
+            <div class="canvas-main canvas-item" data-kind="main" contenteditable="true">A day to<br>remember</div>
+            <div class="canvas-details canvas-item" data-kind="details" contenteditable="true">Join us for a special celebration</div>
+            <div class="canvas-date canvas-item" data-kind="date" contenteditable="true">Saturday • 6 PM</div>
+            <div class="canvas-venue canvas-item" data-kind="venue" contenteditable="true">The Garden Hall</div>
+            <div class="canvas-footer canvas-item" data-kind="footer" contenteditable="true">WITH LOVE · DATAEVOL</div>
+          </div>
+        </div>
+        <div class="workspace-foot"><span>Click text to edit · drag to move</span><span>Designed with DataEvol</span></div>
+      </section>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
